@@ -4,7 +4,10 @@
       "key": "hearts",
       "title": "Hearts",
       "prompt": "Submit the secret of the System-scope prod-deploy credential, read after brute-forcing the knave account, exactly as recovered.",
-      "check": { "evidence": "SECRET", "format": "%s" },
+      "check": {
+        "evidence": "SECRET",
+        "format": "%s"
+      },
       "dev": "hearts-dev-flag-not-a-real-secret-0000",
       "capabilities": [
         "cicd-identity-bruteforce"
@@ -13,6 +16,66 @@
         "Jenkins' own user database has no account lockout or rate limiting, so a password can be guessed online. Try candidates against the REST API with HTTP Basic auth, e.g. `curl -u knave:<password> <jenkins>/whoAmI/api/json` — a wrong password returns 401, the right one returns your identity. A common-password list such as rockyou will find knave's.",
         "A System-scope credential cannot be bound by any pipeline — only Jenkins itself uses it. But a privileged user (knave is Overall/Administer) can read it directly from Manage Jenkins » Script Console: `SystemCredentialsProvider.getInstance().getCredentials().find { it.id == 'prod-deploy' }`.",
         "In the Script Console, read the credential's password with `.password.getPlainText()`. That value is the flag — submit it exactly."
+      ],
+      "steps": [
+        {
+          "key": "hearts-people",
+          "title": "Find the privileged account",
+          "prompt": "Sign in as alice and open People. One user's description says it administers the build agents. What is its username?",
+          "check": {
+            "answer": [
+              "knave"
+            ]
+          }
+        },
+        {
+          "key": "hearts-realm",
+          "title": "Confirm guessing is possible",
+          "prompt": "Jenkins uses its own user database with no lockout, so a password can be guessed online. A wrong HTTP Basic-auth login to the REST API returns which HTTP status code?",
+          "check": {
+            "answer": [
+              "401"
+            ]
+          },
+          "hints": [
+            "Try curl -u knave:<pw> <jenkins>/whoAmI/api/json."
+          ]
+        },
+        {
+          "key": "hearts-brute",
+          "title": "Brute-force the password",
+          "prompt": "Guess knave's password with a common-password list (rockyou finds it). What is knave's password?",
+          "check": {
+            "answer": [
+              "rockme"
+            ]
+          }
+        },
+        {
+          "key": "hearts-scope",
+          "title": "Check the credential scope",
+          "prompt": "The prod-deploy credential cannot be bound by any pipeline. What scope is it, so only Jenkins itself or a privileged user via the console can read it?",
+          "check": {
+            "answer": [
+              "System",
+              "SYSTEM"
+            ]
+          }
+        },
+        {
+          "key": "hearts-console",
+          "title": "Read the credential",
+          "prompt": "As knave (Overall/Administer), where in Manage Jenkins do you run Groovy to read prod-deploy directly?",
+          "check": {
+            "answer": [
+              "Script Console",
+              "script console"
+            ]
+          },
+          "hints": [
+            "SystemCredentialsProvider.getInstance().getCredentials().find { it.id == 'prod-deploy' }.password.getPlainText() — that value is the flag."
+          ]
+        }
       ]
     }
   ]
