@@ -1,7 +1,8 @@
 ## Your accounts
 
-| Service | Where | Username | Password | What you can do |
-| --- | --- | --- | --- | --- |
-| Jenkins | `jenkins` machine, web port | `alice` | `alice` | Read-only: browse Jenkins and its users |
+| Service | Username | Password |
+| --- | --- | --- |
+| Jenkins | `alice` | `alice` |
 
-Jenkins is the only service in this lab; its address is on the lab page once the lab is running.
+Jenkins is the only service in this lab; the `jenkins` machine's address is on the lab page once
+it's running. `alice` is a low-privileged account (read only).
