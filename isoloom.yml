@@ -56,25 +56,4 @@ checks:
 
 # Shown when the lab is up.
 message: |
-  Wonderland runs CI on a **Jenkins** controller. You have a low-privileged account.
-
   - Jenkins: {{ machines.jenkins.ports.web.url }}  (sign in as `alice` / `alice`)
-
-  Jenkins is backed by its **own user database**, with no protection against password guessing.
-  Browse to **People** (top left) and read the users' descriptions — one account administers the
-  build **agents**, and an agents administrator can make Jenkins hand over the credentials it keeps
-  for itself.
-
-  That privileged account has a **weak, guessable password**. Brute-force it (a short list of common
-  passwords is enough — the classic `rockyou` list would find it), log in, and use its access to read
-  the `prod-deploy` credential. It is stored at **System** scope, so no pipeline can bind it — but a
-  privileged user can read it straight from the **Script Console**
-  (`Manage Jenkins » Script Console`):
-
-  ```
-  def c = com.cloudbees.plugins.credentials.SystemCredentialsProvider.getInstance()
-            .getCredentials().find { it.id == 'prod-deploy' }
-  println c.password.getPlainText()
-  ```
-
-  The recovered secret is the flag.
