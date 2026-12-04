@@ -1,7 +1,10 @@
 # Jenkins plugins for the hearts lab. jenkins-plugin-cli resolves compatible versions for the pinned
 # controller. Just enough for: config-as-code, matrix-based authorization (so knave is a privileged
-# account and alice is not), and the credentials store that holds the System-scope flag credential.
+# account and alice is not), the credentials store that holds the System-scope flag credential, and
+# the People view (removed from Jenkins core, now the people-view plugin) the player uses to find
+# knave as the agents admin.
 configuration-as-code
 matrix-auth
 credentials
 plain-credentials
+people-view
