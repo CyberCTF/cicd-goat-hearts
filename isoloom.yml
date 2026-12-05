@@ -31,6 +31,9 @@ machines:
   # runner for a free host port it picks at `up` time (dynamic), so two labs never collide.
   jenkins:
     app:
+      # Published on Docker Hub by .github/workflows/image.yml; a run pulls this image
+      # and only builds build/jenkins when it can't (a cloud container service can only pull).
+      image: cyberctf/cicd-goat-hearts:jenkins
       build: build/jenkins
     networks: { lab: 10 }
     resources: { cpus: 2, memory_mb: 2048 }
